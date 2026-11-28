@@ -63,6 +63,31 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        static void localizeNativeMenu(App app)
+        {
+            var menu = NativeMenu.GetMenu(app) ?? [];
+            var items = menu.OfType<NativeMenuItem>()
+                .Except(menu.OfType<NativeMenuItemSeparator>().ToArray())
+                .Reverse()
+                .ToArray();
+
+            var quit = items[0];
+            var showAll = items[1];
+            var hideOthers = items[2];
+            var hideApp = items[3];
+            var services = items[4];
+
+            quit.Header = string.Format("{0} beenden",app.Name);
+            showAll.Header = string.Format("Alle anzeigen",app.Name);
+            hideOthers.Header = string.Format("Andere ausblenden",app.Name);
+            hideApp.Header = string.Format("{0} ausblenden",app.Name);
+            services.Header = string.Format("Dienste",app.Name);
+        }
+        if (OperatingSystem.IsMacOS())
+        {
+            localizeNativeMenu(this);
+        }
+
         if (OperatingSystem.IsWindows())
         {
             // Redirect WebView2 user-data folder to a writable temp location.
