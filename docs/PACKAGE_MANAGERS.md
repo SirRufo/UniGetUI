@@ -270,6 +270,13 @@ UniGetUI finds `brew` on `PATH`, and also in `/opt/homebrew/bin`, `/usr/local/bi
 
 Check: `brew --version`
 
+## MacPorts
+
+Install MacPorts following <https://www.macports.org/install.php>. UniGetUI finds `port` on `PATH`,
+and also in `/opt/local/bin`.
+
+Check: `port version`
+
 ## Linux distributions
 
 UniGetUI decides which Linux package managers to offer from the `ID` and `ID_LIKE` lines of
